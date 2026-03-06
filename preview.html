@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marcela Zapata - Bienes Raices de Lujo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* ===========================
+           Reset
+           =========================== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --red: #ff0000;
+            --black: #000000;
+            --white: #ffffff;
+            --light-bg: #f2f2f0;
+            --border: rgba(0,0,0,0.15);
+            --shadow: rgba(0,0,0,0.08);
+            --font-body: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+            --font-heading: 'Oswald', 'Impact', 'Arial Narrow', sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-body);
+            font-size: 16px;
+            line-height: 1.625;
+            color: var(--black);
+            background: var(--white);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a { text-decoration: none; color: inherit; transition: color 0.3s ease; }
+        a:hover { color: var(--red); }
+        img { max-width: 100%; height: auto; display: block; }
+        ul { list-style: none; }
+
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            line-height: 1.1;
+        }
+
+        /* ===========================
+           Buttons
+           =========================== */
+        .btn {
+            display: inline-block;
+            font-family: var(--font-body);
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            padding: 14px 30px;
+            border: 2px solid var(--black);
+            background: transparent;
+            color: var(--black);
+            cursor: pointer;
+            transition: all 0.35s ease;
+        }
+        .btn:hover { background: var(--black); color: var(--white); }
+        .btn--white { border-color: var(--white); color: var(--white); }
+        .btn--white:hover { background: var(--white); color: var(--black); }
+        .btn--red { border-color: var(--red); color: var(--red); }
+        .btn--red:hover { background: var(--red); color: var(--white); }
+
+        /* ===========================
+           Header
+           =========================== */
+        .site-header {
+            position: fixed; top: 0; left: 0; right: 0;
+            z-index: 1000; background: var(--white);
+            transition: all 0.3s ease;
+        }
+
+        /* Top bar with contact */
+        .header-top-bar {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 8px 40px;
+            font-size: 13px;
+            gap: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-top-bar a {
+            display: flex; align-items: center; gap: 6px;
+            letter-spacing: 0.03em;
+        }
+
+        .header-top-bar svg { flex-shrink: 0; }
+
+        /* Main header row: logo left, nav right */
+        .header-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+        }
+
+        .site-logo {
+            font-family: var(--font-heading);
+            font-size: 34px;
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--black);
+            line-height: 1;
+        }
+
+        .site-logo small {
+            display: block;
+            font-family: var(--font-body);
+            font-size: 10px;
+            font-weight: 400;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: rgba(0,0,0,0.45);
+            margin-top: 3px;
+        }
+
+        /* Desktop Nav */
+        .main-nav { display: flex; align-items: center; gap: 0; }
+        .main-nav > li { position: relative; }
+        .main-nav > li > a {
+            display: block;
+            font-family: var(--font-heading);
+            font-size: 18px;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 12px 20px;
+            color: var(--black);
+        }
+        .main-nav > li > a:hover { color: var(--red); }
+
+        .sub-menu {
+            position: absolute; top: 100%; left: 0;
+            min-width: 250px;
+            background: rgba(255,255,255,0.95);
+            box-shadow: 0 4px 15px var(--shadow);
+            opacity: 0; visibility: hidden;
+            transform: translateY(8px);
+            transition: all 0.25s ease;
+            z-index: 100;
+        }
+        .main-nav > li:hover > .sub-menu {
+            opacity: 1; visibility: visible; transform: translateY(0);
+        }
+        .sub-menu li a {
+            display: block;
+            font-size: 14px; padding: 11px 22px;
+            border-bottom: 1px solid var(--border);
+        }
+        .sub-menu li:last-child a { border-bottom: none; }
+
+        /* Sticky */
+        .site-header.is-sticky { box-shadow: 0 2px 12px var(--shadow); }
+        .site-header.is-sticky .header-top-bar { display: none; }
+        .site-header.is-sticky .header-main { padding: 10px 40px; }
+        .site-header.is-sticky .site-logo { font-size: 24px; }
+        .site-header.is-sticky .site-logo small { display: none; }
+
+        /* Mobile toggle */
+        .menu-toggle {
+            display: none; background: none; border: none;
+            cursor: pointer; padding: 10px;
+        }
+        .menu-toggle span {
+            display: block; width: 26px; height: 2px;
+            background: var(--black); margin: 5px 0;
+            transition: all 0.3s ease;
+        }
+        .menu-toggle.is-active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .menu-toggle.is-active span:nth-child(2) { opacity: 0; }
+        .menu-toggle.is-active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+        /* ===========================
+           Hero Banner — full-width bg image with dark overlay + centered text
+           =========================== */
+        .hero-banner {
+            position: relative;
+            width: 100%;
+            min-height: 85vh;
+            margin-top: 110px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            overflow: hidden;
+        }
+
+        .hero-banner__bg {
+            position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            z-index: 0;
+            background-size: cover;
+            background-position: center center;
+        }
+
+        .hero-banner::after {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.65);
+            z-index: 1;
+        }
+
+        .hero-banner__content {
+            position: relative; z-index: 2;
+            padding: 40px 20px;
+            max-width: 800px;
+        }
+
+        .hero-banner__logo {
+            max-width: 550px;
+            height: auto;
+            margin: 0 auto 30px;
+            opacity: 0;
+            transform: scale(0.6);
+            filter: drop-shadow(0 2px 15px rgba(0,0,0,0.3)) blur(6px);
+            animation: logoReveal 5s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
+        }
+
+        @keyframes logoReveal {
+            0% {
+                opacity: 0;
+                transform: scale(0.6);
+                filter: drop-shadow(0 0 0 rgba(255,255,255,0)) blur(6px);
+            }
+            40% {
+                opacity: 0.7;
+                filter: blur(1px);
+            }
+            70% {
+                opacity: 1;
+                filter: drop-shadow(0 0 25px rgba(255,255,255,0.2)) blur(0px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+                filter: drop-shadow(0 2px 15px rgba(0,0,0,0.3)) blur(0px);
+            }
+        }
+
+        .hero-banner__subtitle {
+            font-family: var(--font-body);
+            font-size: 16px;
+            font-weight: 300;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            opacity: 0.85;
+            margin-bottom: 15px;
+        }
+
+        /* ===========================
+           Meet Section — photo LEFT, text RIGHT (50/50)
+           =========================== */
+        .meet-section {
+            padding: 70px 0;
+            background: var(--white);
+        }
+
+        .meet-section__inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .meet-section__image img {
+            width: 100%;
+            height: 550px;
+            object-fit: cover;
+            object-position: center top;
+        }
+
+        .meet-section__text h2 {
+            font-size: 42px;
+            margin-bottom: 30px;
+        }
+
+        .meet-section__text p {
+            color: rgba(0,0,0,0.7);
+            line-height: 1.8;
+            margin-bottom: 16px;
+            font-size: 15px;
+        }
+
+        .meet-section__text .read-more {
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--red);
+            border-bottom: 1px solid var(--red);
+            padding-bottom: 2px;
+        }
+
+        .meet-section__text .read-more:hover {
+            color: var(--black);
+            border-color: var(--black);
+        }
+
+        /* ===========================
+           Selling Section — image LEFT, text RIGHT (50/50)
+           =========================== */
+        .selling-section {
+            padding: 70px 0;
+            background: var(--light-bg);
+        }
+
+        .selling-section__inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .selling-section__image img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+        }
+
+        .selling-section__text h2 {
+            font-size: 40px;
+            margin-bottom: 25px;
+        }
+
+        .selling-section__text p {
+            color: rgba(0,0,0,0.7);
+            line-height: 1.8;
+            margin-bottom: 16px;
+            font-size: 15px;
+        }
+
+        .selling-section__text .btn {
+            margin-top: 15px;
+        }
+
+        /* ===========================
+           Social Buttons (inside Meet section)
+           =========================== */
+        .social-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .social-btn:hover {
+            transform: scale(1.15);
+            color: inherit;
+        }
+
+        .social-btn--instagram {
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            padding: 0;
+        }
+
+        .social-btn--instagram svg {
+            stroke: none;
+        }
+
+        .social-btn--instagram svg rect,
+        .social-btn--instagram svg circle {
+            stroke: #fff;
+        }
+
+        .social-btn--instagram svg circle[r="1.5"] {
+            fill: #fff;
+            stroke: none;
+        }
+
+        .social-btn--instagram:hover {
+            box-shadow: 0 3px 12px rgba(225, 48, 108, 0.4);
+        }
+
+        .social-btn--whatsapp {
+            background: #25D366;
+        }
+
+        .social-btn--whatsapp svg {
+            fill: #fff;
+        }
+
+        .social-btn--whatsapp:hover {
+            box-shadow: 0 3px 12px rgba(37, 211, 102, 0.4);
+        }
+
+        .social-btn--email {
+            background: #2563EB;
+        }
+
+        .social-btn--email svg {
+            stroke: #fff;
+        }
+
+        .social-btn--email:hover {
+            box-shadow: 0 3px 12px rgba(37, 99, 235, 0.4);
+        }
+
+        /* ===========================
+           Email Signup Section
+           =========================== */
+        .email-signup {
+            padding: 70px 0;
+            background: var(--light-bg);
+            text-align: center;
+        }
+
+        .email-signup h2 {
+            font-size: 38px;
+            margin-bottom: 12px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .email-signup .subtitle {
+            font-size: 15px;
+            color: rgba(0,0,0,0.6);
+            margin-bottom: 30px;
+        }
+
+        .email-form {
+            display: flex;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .email-form input[type="email"] {
+            flex: 1;
+            font-family: var(--font-body);
+            font-size: 14px;
+            padding: 0 16px;
+            height: 48px;
+            border: 2px solid var(--black);
+            border-right: none;
+            background: var(--white);
+            outline: none;
+        }
+
+        .email-form input[type="email"]:focus {
+            border-color: var(--red);
+        }
+
+        .email-form button {
+            font-family: var(--font-body);
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 0 24px;
+            height: 48px;
+            border: 2px solid var(--black);
+            background: var(--black);
+            color: var(--white);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+
+        .email-form button:hover {
+            background: var(--red);
+            border-color: var(--red);
+        }
+
+        /* ===========================
+           Footer
+           =========================== */
+        .site-footer {
+            background: var(--white);
+            border-top: 3px solid var(--red);
+            padding: 50px 0 25px;
+        }
+
+        .footer__inner {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 40px;
+            align-items: start;
+            max-width: 1200px;
+            margin: 0 auto 40px;
+            padding: 0 40px;
+        }
+
+        .footer__logo .site-logo { font-size: 22px; }
+        .footer__logo .site-logo small { font-size: 9px; }
+
+        .footer__nav {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            flex-wrap: wrap;
+            padding-top: 5px;
+        }
+
+        .footer__nav a {
+            font-family: var(--font-heading);
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .footer__contact {
+            text-align: right;
+            font-size: 13px;
+            color: rgba(0,0,0,0.6);
+        }
+
+        .footer__contact p { margin-bottom: 5px; }
+
+        .footer__social {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .footer__social a {
+            display: flex; align-items: center; justify-content: center;
+            width: 34px; height: 34px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .footer__social a:hover {
+            background: var(--black); color: var(--white);
+            border-color: var(--black);
+        }
+
+        .footer__bottom {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid var(--border);
+            font-size: 12px;
+            color: rgba(0,0,0,0.35);
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-left: 40px;
+            padding-right: 40px;
+        }
+
+        /* ===========================
+           Animations
+           =========================== */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .anim { opacity: 0; transform: translateY(25px); transition: opacity 0.65s ease, transform 0.65s ease; }
+        .anim.visible { opacity: 1; transform: translateY(0); }
+
+        /* ===========================
+           Responsive
+           =========================== */
+        @media (max-width: 1024px) {
+            .hero-banner__title { font-size: 52px; }
+            .meet-section__inner, .selling-section__inner { gap: 40px; }
+        }
+
+        @media (max-width: 768px) {
+            .header-top-bar { padding: 8px 20px; font-size: 11px; }
+            .header-main { padding: 15px 20px; }
+            .menu-toggle { display: block; }
+            .main-nav-wrap {
+                display: none;
+                position: absolute; top: 100%; left: 0; right: 0;
+                background: var(--white);
+                border-top: 1px solid var(--border);
+                box-shadow: 0 5px 15px var(--shadow);
+            }
+            .main-nav-wrap.is-open { display: block; }
+            .main-nav { flex-direction: column; }
+            .main-nav > li > a { padding: 13px 20px; border-bottom: 1px solid var(--border); }
+            .sub-menu { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; background: var(--light-bg); }
+
+            .hero-banner { min-height: 60vh; margin-top: 90px; }
+            .hero-banner__title { font-size: 38px; }
+
+            .meet-section__inner { grid-template-columns: 1fr; padding: 0 20px; }
+            .meet-section__image img { height: 400px; }
+
+            .selling-section__inner { grid-template-columns: 1fr; padding: 0 20px; }
+            .selling-section__image img { height: 350px; }
+
+            .instagram-row { flex-direction: column; align-items: center; }
+            .instagram-row__item { max-width: 100%; width: 100%; }
+
+            .email-form { flex-direction: column; }
+            .email-form input[type="email"] { border-right: 2px solid var(--black); }
+
+            .footer__inner { grid-template-columns: 1fr; text-align: center; padding: 0 20px; }
+            .footer__contact { text-align: center; }
+            .footer__social { justify-content: center; }
+            .footer__bottom { padding-left: 20px; padding-right: 20px; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-banner__title { font-size: 30px; }
+            .meet-section__text h2, .selling-section__text h2, .email-signup h2 { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ========================================
+     HEADER — Logo left, nav right, top contact bar
+     ======================================== -->
+<header class="site-header" id="site-header">
+    <div class="header-top-bar">
+        <a href="tel:5551234567">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            (555) 123-4567
+        </a>
+        <a href="mailto:marcela@marcelazapata.com">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            marcela@marcelazapata.com
+        </a>
+        <a href="#" target="_blank" rel="noopener noreferrer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+    </div>
+
+    <div class="header-main">
+        <a href="#" class="site-logo">
+            Marcela Zapata
+            <small>Bienes Raices de Lujo</small>
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="main-nav-wrap" id="main-nav-wrap">
+            <ul class="main-nav">
+                <li>
+                    <a href="#">Sobre Marcela</a>
+                    <ul class="sub-menu">
+                        <li><a href="#conoce">Sobre Marcela</a></li>
+                        <li><a href="#">Testimonios</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">Compra y Venta</a>
+                    <ul class="sub-menu">
+                        <li><a href="#">Vende Tu Propiedad</a></li>
+                        <li><a href="#">Evaluacion de Inmueble</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">Propiedades</a>
+                    <ul class="sub-menu">
+                        <li><a href="#">Propiedades Destacadas</a></li>
+                        <li><a href="#">Buscar en MLS</a></li>
+                    </ul>
+                </li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+<!-- ========================================
+     HERO BANNER — full-width bg image, dark overlay, centered heading
+     ======================================== -->
+<section class="hero-banner">
+    <div class="hero-banner__bg" style="background: url('assets/images/marceWebHeader1.png') center center / cover no-repeat;"></div>
+    <div class="hero-banner__content">
+        <img src="assets/images/marcelogo-transparent.png" alt="Marcela Zapata" class="hero-banner__logo">
+    </div>
+</section>
+
+<!-- ========================================
+     MEET MARCELA — photo LEFT, bio text RIGHT
+     ======================================== -->
+<section class="meet-section" id="conoce">
+    <div class="meet-section__inner">
+        <div class="meet-section__image anim">
+            <img src="assets/images/marceAvatar1updated.png" alt="Marcela Zapata">
+        </div>
+        <div class="meet-section__text anim">
+            <h2>Conoce a Marcela Zapata</h2>
+            <p>Con mas de 15 anos de experiencia en ventas de lujo y una pasion por conectar a sus clientes con el hogar de sus suenos, Marcela aporta una dedicacion incomparable a cada transaccion.</p>
+            <p>Su trayectoria en marketing de alto nivel y relaciones con clientes asegura que cada propiedad reciba la atencion y exposicion que merece. Con una solida formacion en el mundo del lujo y mas de seis anos de experiencia en marketing digital, Marcela ha construido una marca personal que conecta con compradores y vendedores a nivel global.</p>
+            <p>Su enfoque estrategico y su red de contactos le permiten ofrecer un servicio exclusivo y personalizado para cada cliente, ya sea que estes comprando o vendiendo.</p>
+            <a href="#" class="read-more">Leer mas</a>
+
+            <!-- Social buttons -->
+            <div class="social-buttons anim">
+                <a href="#" class="social-btn social-btn--instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                        <defs>
+                            <radialGradient id="ig1" cx="30%" cy="107%" r="150%">
+                                <stop offset="0%" stop-color="#fdf497"/>
+                                <stop offset="5%" stop-color="#fdf497"/>
+                                <stop offset="45%" stop-color="#fd5949"/>
+                                <stop offset="60%" stop-color="#d6249f"/>
+                                <stop offset="90%" stop-color="#285AEB"/>
+                            </radialGradient>
+                        </defs>
+                        <rect x="2" y="2" width="20" height="20" rx="5" stroke="url(#ig1)" stroke-width="2"/>
+                        <circle cx="12" cy="12" r="5" stroke="url(#ig1)" stroke-width="2"/>
+                        <circle cx="17.5" cy="6.5" r="1.5" fill="url(#ig1)"/>
+                    </svg>
+                </a>
+                <a href="#" class="social-btn social-btn--whatsapp" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#25D366">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                    </svg>
+                </a>
+                <a href="mailto:marcela@marcelazapata.com" class="social-btn social-btn--email" aria-label="Email">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2">
+                        <rect x="2" y="4" width="20" height="16" rx="2"/>
+                        <polyline points="22,4 12,13 2,4"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========================================
+     CONSIDERING SELLING — image LEFT, text RIGHT
+     ======================================== -->
+<section class="selling-section">
+    <div class="selling-section__inner">
+        <div class="selling-section__image anim">
+            <img src="assets/images/property-placeholder.svg" alt="Propiedad de lujo">
+        </div>
+        <div class="selling-section__text anim">
+            <h2>Pensando en Vender Tu Propiedad?</h2>
+            <p>Marcela utiliza estrategias de marketing cruzado con marcas de lujo a nivel global para garantizar que tu propiedad reciba la maxima exposicion ante compradores calificados.</p>
+            <p>Con un enfoque personalizado y acceso a una red exclusiva de contactos, Marcela se asegura de que cada propiedad se presente de la mejor manera posible para alcanzar su maximo valor en el mercado.</p>
+            <a href="#contacto" class="btn">Conoce Mas</a>
+        </div>
+    </div>
+</section>
+
+<!-- ========================================
+     EMAIL SIGNUP — heading + subtitle + form
+     ======================================== -->
+<section class="email-signup" id="contacto">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 0 40px;">
+        <h2 class="anim">Mantente al dia con listados exclusivos e informacion del mercado</h2>
+        <p class="subtitle anim">Unete a la lista VIP de Marcela hoy!</p>
+        <form class="email-form anim" onsubmit="event.preventDefault(); alert('Suscrita exitosamente!');">
+            <input type="email" placeholder="Tu correo electronico" required>
+            <button type="submit">Suscribirse</button>
+        </form>
+    </div>
+</section>
+
+</main>
+
+<!-- ========================================
+     FOOTER — red top border, logo left, nav center, contact right
+     ======================================== -->
+<footer class="site-footer">
+    <div class="footer__inner">
+        <div class="footer__logo">
+            <a href="#" class="site-logo">
+                Marcela Zapata
+                <small>Bienes Raices de Lujo</small>
+            </a>
+        </div>
+        <div class="footer__nav">
+            <a href="#conoce">Sobre Marcela</a>
+            <a href="#">Propiedades Destacadas</a>
+            <a href="#">Marketing</a>
+            <a href="#contacto">Contacto</a>
+        </div>
+        <div class="footer__contact">
+            <p><a href="tel:5551234567">(555) 123-4567</a></p>
+            <p><a href="mailto:marcela@marcelazapata.com">marcela@marcelazapata.com</a></p>
+            <div class="footer__social">
+                <a href="#" aria-label="Instagram">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                </a>
+                <a href="tel:5551234567" aria-label="Telefono">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                </a>
+                <a href="mailto:marcela@marcelazapata.com" aria-label="Email">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="footer__bottom">
+        <p>&copy; 2026 Marcela Zapata Bienes Raices. Todos los derechos reservados.</p>
+    </div>
+</footer>
+
+<script>
+(function () {
+    'use strict';
+
+    var header = document.getElementById('site-header');
+
+    // Sticky header
+    window.addEventListener('scroll', function () {
+        header.classList.toggle('is-sticky', window.scrollY > 60);
+    }, { passive: true });
+
+    // Mobile menu
+    var toggle = document.getElementById('menu-toggle');
+    var navWrap = document.getElementById('main-nav-wrap');
+    if (toggle && navWrap) {
+        toggle.addEventListener('click', function () {
+            toggle.classList.toggle('is-active');
+            navWrap.classList.toggle('is-open');
+        });
+    }
+
+    // Scroll animations
+    var els = document.querySelectorAll('.anim');
+    if ('IntersectionObserver' in window && els.length) {
+        var obs = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        els.forEach(function (el) { obs.observe(el); });
+    }
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+            var id = this.getAttribute('href');
+            if (id === '#') return;
+            var t = document.querySelector(id);
+            if (t) {
+                e.preventDefault();
+                window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - header.offsetHeight, behavior: 'smooth' });
+                if (navWrap && navWrap.classList.contains('is-open')) {
+                    toggle.classList.remove('is-active');
+                    navWrap.classList.remove('is-open');
+                }
+            }
+        });
+    });
+})();
+</script>
+
+</body>
+</html>

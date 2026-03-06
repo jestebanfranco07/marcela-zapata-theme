@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#e8e6e3"/>
+  <!-- Camera/Instagram icon -->
+  <rect x="130" y="130" width="140" height="110" rx="15" fill="none" stroke="#d0cec9" stroke-width="4"/>
+  <circle cx="200" cy="185" r="30" fill="none" stroke="#d0cec9" stroke-width="4"/>
+  <circle cx="250" cy="150" r="8" fill="#d0cec9"/>
+  <text x="200" y="290" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#a09e99" text-anchor="middle" letter-spacing="3">INSTAGRAM</text>
+  <text x="200" y="310" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#b5b3ae" text-anchor="middle" letter-spacing="2">@MARCELAZAPATA</text>
+</svg>

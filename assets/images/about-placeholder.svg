@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="500" viewBox="0 0 700 500">
+  <rect width="700" height="500" fill="#e8e6e3"/>
+  <circle cx="350" cy="170" r="70" fill="#d0cec9"/>
+  <ellipse cx="350" cy="310" rx="100" ry="65" fill="#d0cec9"/>
+  <line x1="260" y1="400" x2="440" y2="400" stroke="#c0bdb8" stroke-width="1"/>
+  <text x="350" y="435" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#a09e99" text-anchor="middle" letter-spacing="3">ABOUT PHOTO</text>
+  <text x="350" y="458" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#b5b3ae" text-anchor="middle" letter-spacing="2">MARCELA ZAPATA</text>
+</svg>
